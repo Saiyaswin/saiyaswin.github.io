@@ -110,3 +110,115 @@ body.intro-running .portrait-frame,body.intro-running .portrait-slice::before{an
 @media(prefers-reduced-motion:reduce){.portrait-frame,.portrait-slice,.portrait-slice::before,.portrait-lines,.portrait-strip{animation:none!important}.project-stage,#project-orbit{transition:none}.intro-final{transform:none}}
 .carousel-controls{justify-content:center}
 body.intro-running .portrait-slice{animation:none}
+
+
+
+/* =========================================
+   HERO PORTRAIT — INTERACTIVE HOVER EFFECT
+   ========================================= */
+
+/* Complete photograph by default */
+.portrait-frame {
+    animation: none;
+    filter: drop-shadow(0 0 18px #ff263850);
+}
+
+/* Full, uninterrupted portrait */
+.portrait-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: url("assets/portrait.webp")
+        center 55% / cover no-repeat;
+
+    clip-path: polygon(
+        2% 10%,
+        71% 0,
+        98% 14%,
+        98% 91%,
+        30% 100%,
+        1% 82%
+    );
+
+    filter: saturate(.27) contrast(1.14) brightness(.92);
+    opacity: 1;
+
+    transition: opacity 0.4s ease;
+}
+
+/* Hide separated panels by default */
+.portrait-slice {
+    animation: none;
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    translate: none;
+    rotate: none;
+
+    transition:
+        transform 0.7s cubic-bezier(.22,.61,.36,1),
+        opacity 0.4s ease;
+}
+
+.portrait-slice::before {
+    animation: none;
+    opacity: 0;
+}
+
+.portrait-strip {
+    animation: none;
+    opacity: 0;
+}
+
+.portrait-shade {
+    opacity: 0;
+}
+
+/* Activate animation only on mouse hover */
+@media (hover: hover) and (pointer: fine)
+and (prefers-reduced-motion: no-preference) {
+
+    .portrait-scene:hover .portrait-frame::before {
+        opacity: 0;
+    }
+
+    .portrait-scene:hover .portrait-slice {
+        opacity: 1;
+    }
+
+    /* First panel */
+    .portrait-scene:hover .slice-one {
+        transform:
+            translate3d(-12px, -10px, 10px)
+            rotate(-1.5deg);
+    }
+
+    /* Second panel */
+    .portrait-scene:hover .slice-two {
+        transform:
+            translate3d(14px, -8px, 15px)
+            rotate(1.5deg);
+    }
+
+    /* Third panel */
+    .portrait-scene:hover .slice-three {
+        transform:
+            translate3d(0, 15px, 12px)
+            rotate(-0.8deg);
+    }
+
+    /* Red glowing effect */
+    .portrait-scene:hover .portrait-frame {
+        animation: panelGlow 3s ease-in-out infinite;
+    }
+
+    /* Animated light scanning */
+    .portrait-scene:hover .portrait-slice::before {
+        opacity: 1;
+        animation: panelScan 3s ease-in-out infinite;
+    }
+
+    .portrait-scene:hover .portrait-strip {
+        animation: beamAcross 4s ease-in-out infinite;
+    }
+}
